@@ -105,7 +105,7 @@ const session=v=>{try{if(v===undefined)return sessionStorage.getItem("mk_code")|
 let code=session();
 async function call(payload,signal){
   let res;
-  try{res=await fetch("/api/run",{method:"POST",signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({code,...payload})});}
+  try{res=await fetch("https://mkstudioads.netlify.app/api/run",{method:"POST",signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({code,...payload})});}
   catch(e){if(e.name==="AbortError")throw e;throw Error("Could not reach the server. Check your internet.");}
   const d=await res.json().catch(()=>null);
   if(res.ok&&d)return d;
